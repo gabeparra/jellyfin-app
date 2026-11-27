@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Build, install and (re)start Shieldfin on the test emulator, then screenshot.
+# Usage: scripts/emu-run [screenshot.png]
+set -e
+cd "$(dirname "$0")/.."
+export JAVA_HOME="${JAVA_HOME:-$HOME/android-toolchain/jdk21}"
+./gradlew --console=plain -q :app:assembleDebug
+scripts/adb-emu install -r app/build/outputs/apk/debug/app-debug.apk >/dev/null
+scripts/adb-emu shell am force-stop dev.gabeparra.shieldfin
+scripts/adb-emu shell am start -n dev.gabeparra.shieldfin/.MainActivity >/dev/null
+sleep "${WAIT:-5}"
+[ -n "$1" ] && scripts/adb-emu exec-out screencap -p > "$1"
+echo "running"

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jellyfin servers on a home network are usually plain http on a LAN IP
+     (for example http://192.0.2.10:8096), so cleartext has to be allowed. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+            <!-- Self-signed certificates the user installed on the device. -->
+            <certificates src="user" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

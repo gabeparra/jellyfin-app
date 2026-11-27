@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# adb against the Shield through a dedicated adb server (port 5038), so this
+# project never touches the shared default server on 5037 or its emulators.
+# Usage: scripts/adb-shield <adb args...>   e.g. scripts/adb-shield install -r app.apk
+# SHIELD_ADDR is your Shield's address on the LAN, e.g. 192.0.2.50:5555.
+SHIELD="${SHIELD_ADDR:?set SHIELD_ADDR to the Shield ip:port, e.g. 192.0.2.50:5555}"
+export ANDROID_ADB_SERVER_PORT=5038
+export ADB_LOCAL_TRANSPORT_MAX_PORT=5553   # don't scan for local emulators
+ADB="${ANDROID_HOME:-$HOME/android-sdk}/platform-tools/adb"
+if [ "$1" = "connect" ]; then exec "$ADB" connect "$SHIELD"; fi
+exec "$ADB" -s "$SHIELD" "$@"

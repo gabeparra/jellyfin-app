@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# adb against the project's TV emulator (see tv-emulator) on the project's adb server.
+export ANDROID_ADB_SERVER_PORT=5038
+exec "${ANDROID_HOME:-$HOME/android-sdk}/platform-tools/adb" -s emulator-5602 "$@"

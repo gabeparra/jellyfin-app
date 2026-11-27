@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Headless Android TV emulator for UI testing, on ports 5602/5603: outside the
+# range the default adb server scans (5555-5585), so it only shows up on this
+# project's adb server (5038) and never disturbs other emulators or sessions.
+export ANDROID_ADB_SERVER_PORT=5038
+exec "$HOME/android-sdk/emulator/emulator" -avd shieldfin_tv -ports 5602,5603 \
+  -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect "$@"
